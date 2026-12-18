@@ -33,6 +33,10 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+        with:
+          # PAGES_TOKEN must be a token with permission to enable GitHub Pages.
+          token: ${{ secrets.PAGES_TOKEN }}
+          enablement: true
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
