@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Morgan | Frontend Developer</title>
+<style>
+* { box-sizing:border-box }
+:root { --page:#edf3f2; --card:#fff; --ink:#142e34; --muted:#53696e; --line:#dfe9e8; --chip:#f5f8f8 }
+:root.dark { color-scheme:dark; --page:#0b181d; --card:#15292f; --ink:#f0faf9; --muted:#b1c7cb; --line:#32494e; --chip:#20383e }
+body { margin:0; min-height:100vh; min-height:100svh; display:grid; place-items:center; padding:24px 14px; background:var(--page); color:var(--ink); font:16px/1.5 system-ui,sans-serif }
+main { width:min(100%,450px); min-width:0; text-align:center; border-radius:26px; overflow:hidden; background:var(--card); box-shadow:0 20px 60px #082c3617,0 2px 6px #082c3608 }
+header { position:relative }
+.landscape { display:block; width:100%; height:clamp(145px,40vw,184px); --sky:#73c9cc; --horizon:#ffcb91; --sun:#fff5cd }
+.dark .landscape { --sky:#102444; --horizon:#907ba0; --sun:#effaff }
+.stars,.dark .moon { display:none }
+.dark .stars,.dark .day { display:block }
+button { position:absolute; top:16px; right:16px; display:grid; place-items:center; width:44px; height:44px; border:0; border-radius:50%; background:var(--card); color:var(--ink); cursor:pointer }
+button:hover { transform:scale(1.06) }
+button:focus-visible { outline:3px solid #135be4; outline-offset:3px }
+.day { display:none }
+.avatar { display:block; position:relative; width:122px; margin:-65px auto 0; border-radius:50%; border:6px solid var(--card); background:#ffcf91 }
+section { padding:0 clamp(16px,6vw,36px) 36px; overflow-wrap:anywhere }
+h1 { font-size:clamp(28px,7vw,34px); letter-spacing:-.04em; line-height:1.2; margin:14px 0 5px }
+p { margin:0; color:var(--muted); font-size:17px }
+h2 { margin:28px 0 16px; border-top:1px solid var(--line); padding-top:24px; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted) }
+ul { display:flex; justify-content:center; flex-wrap:wrap; gap:9px; padding:0; list-style:none; margin:0 }
+li { display:flex; align-items:center; gap:7px; background:var(--chip); border:1px solid var(--line); padding:9px 13px; border-radius:12px; font-size:14px; font-weight:600 }
+li svg { width:20px; height:20px }
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg class="landscape" viewBox="0 0 450 184" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="var(--sky)"/><stop offset=".8" stop-color="var(--horizon)"/></linearGradient>
+  <path id="pine" d="M0 0l-7 18 4-2-8 15 6-2-10 18h30L5 29l6 2-8-15 4 2Z"/>
+  <g id="grove"><use href="#pine" y="13"/><use href="#pine" x="16"/><use href="#pine" x="34" y="21"/></g>
+</defs>
+<rect width="450" height="184" fill="url(#sky)"/>
+<path class="stars" stroke="white" stroke-width="2" stroke-linecap="round" d="M35 48h1m30-28h1m52 19h1m49-16h1m26 36h1m54-38h1m83 15h1m34 27h1"/>
+<circle cx="279" cy="76" r="36" fill="var(--sun)"/>
+<path fill="#fff" opacity=".52" d="M18 69h100Q112 63 92 63Q74 42 55 62Q31 60 18 69M316 76h92q-9-7-25-6-14-18-33 0-20-2-34 6"/>
+<path fill="#67969c" d="M0 113L73 74l34 14 43-33 33 29 12-4 48 33 72-26 14 3 36-22 85 39v77H0Z"/>
+<path fill="#d5e5de" d="M115 82l35-27 33 29-23-12 4 10-15-13-12 10 2-7Z"/>
+<path fill="#35727b" d="M0 73l64 22 27-3 112 45 85-16 67-22 30 3 65-30v112H0Z"/>
+<path fill="#194f59" d="M0 106Q90 116 173 160L450 105v79H0Z"/>
+<g fill="#0c3541">
+<path d="M0 124Q91 132 200 184H0ZM450 111Q356 128 260 184h190Z"/>
+<use href="#grove" transform="translate(4 64) scale(1.8)"/><use href="#grove" x="65" y="107"/><use href="#grove" x="109" y="125"/>
+<use href="#grove" transform="translate(392 52) scale(1.85)"/><use href="#grove" x="353" y="97"/><use href="#grove" x="312" y="119"/>
+</g>
+<path fill="none" stroke="#183d48" stroke-width="2" stroke-linecap="round" d="M194 42q6 0 9 5 2-6 9-7m7-12q4 0 6 3 2-4 6-4"/>
+</svg>
+<button type="button" aria-label="Dark mode" aria-pressed="false">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+<path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/>
+<g class="day"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+</svg>
+</button>
+</header>
+<svg class="avatar" viewBox="0 0 110 110" aria-hidden="true">
+<path fill="#116b70" d="M9 112Q14 83 55 83T101 112"/>
+<path fill="#d98559" d="M44 70v18q11 14 22 0V70"/>
+<g fill="#ffb780"><circle cx="28" cy="54" r="8"/><circle cx="82" cy="54" r="8"/><rect x="28" y="21" width="54" height="61" rx="26"/></g>
+<g fill="#202d39"><path d="M26 51Q13 21 34 19Q40 4 57 11Q80 2 79 20Q94 25 83 51L77 47 72 29Q55 40 35 32L32 47Z"/><circle cx="43" cy="52" r="2.5"/><circle cx="67" cy="52" r="2.5"/></g>
+<g fill="none" stroke="#202d39" stroke-width="2.5" stroke-linecap="round"><circle cx="42" cy="51" r="10"/><circle cx="68" cy="51" r="10"/><path d="M52 50q3-2 6 0M48 67q7 7 14 0"/></g>
+</svg>
+<section aria-labelledby="name">
+<h1 id="name">Alex Morgan</h1>
+<p>Frontend Developer</p>
+<h2>Technical skills</h2>
+<ul>
+<li><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#eb5025" d="M1 1h18l-2 16-7 2-7-2Z"/><path fill="white" d="M5 4h10v2H7l.2 2h7l-.6 6-3.6 1-4-1-.2-3H8v1.5l2 .5 2-.5.2-2.5H5.5Z"/></svg>HTML</li>
+<li><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#2475df" d="M1 1h18l-2 16-7 2-7-2Z"/><path fill="white" d="M5 4h10l-1 10-4 1-4-1-.3-3H8v1.5l2 .5 2-.5.2-2.5H6V8h6.5l.2-2H5Z"/></svg>CSS</li>
+<li><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="3" fill="#f7d930"/><text x="4" y="17" font-family="Arial" font-weight="bold" font-size="12" fill="#181818">JS</text></svg>JavaScript</li>
+</ul>
+</section>
+</main>
+<script>
+const toggle = document.querySelector('button');
+function setDark(enabled) {
+  document.documentElement.classList.toggle('dark', enabled);
+  toggle.setAttribute('aria-pressed', String(enabled));
+  toggle.title = enabled ? 'Switch to light mode' : 'Switch to dark mode';
+}
+let preferred = matchMedia('(prefers-color-scheme: dark)').matches;
+try {
+  const saved = localStorage.getItem('profile-theme');
+  if (saved !== null) preferred = saved === 'dark';
+} catch { /* Local files may have storage disabled. */ }
+setDark(preferred);
+toggle.addEventListener('click', () => {
+  const enabled = !document.documentElement.classList.contains('dark');
+  setDark(enabled);
+  try { localStorage.setItem('profile-theme', enabled ? 'dark' : 'light'); } catch {}
+});
+</script>
+</body>
+</html>
